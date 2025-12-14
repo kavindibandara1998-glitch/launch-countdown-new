@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Think Big Start Small — Launching Soon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #f5b400;
+  --dark: #0b0b0b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #111 0%, #000 70%);
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  max-width: 420px;
+  padding: 20px;
+}
+
+/* LOGO ANIMATION */
+.logo {
+  width: 200px;
+  margin-bottom: 30px;
+  animation: float 4s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 8px rgba(245,180,0,0.4)); }
+  to { filter: drop-shadow(0 0 22px rgba(245,180,0,0.9)); }
+}
+
+/* TEXT */
+h1 {
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+p {
+  opacity: 0.8;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+/* COUNTDOWN */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.time-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 12px;
+  border-radius: 12px;
+  min-width: 70px;
+  backdrop-filter: blur(8px);
+}
+
+.time-box span {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* EMAIL FORM */
+form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+input {
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  width: 65%;
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, var(--gold), #ffcc33);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(245,180,0,0.4);
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 25px;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- 🔥 YOUR LOGO -->
+  <img src="TBSS Logo plain.png" class="logo" alt="TBSS Logo">
+
+  <h1>Launching Soon</h1>
+  <p>Think Big. Start Small. Build Smart.</p>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown">
+    <div class="time-box"><span id="days">00</span><br>Days</div>
+    <div class="time-box"><span id="hours">00</span><br>Hours</div>
+    <div class="time-box"><span id="minutes">00</span><br>Min</div>
+    <div class="time-box"><span id="seconds">00</span><br>Sec</div>
+  </div>
+
+  <!-- EMAIL NOTIFY (NO BACKEND NEEDED) -->
+  <form action="https://formspree.io/f/xwkzpnrr" method="POST">
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <button type="submit">Notify Me</button>
+  </form>
+
+  <div class="footer">
+    © Think Big Start Small
+  </div>
+
+</div>
+
+<script>
+const launchDate = new Date("2026-08-28T00:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const d = launchDate - now;
+
+  document.getElementById("days").innerHTML = Math.floor(d / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").innerHTML = Math.floor((d / (1000 * 60 * 60)) % 24);
+  document.getElementById("minutes").innerHTML = Math.floor((d / (1000 * 60)) % 60);
+  document.getElementById("seconds").innerHTML = Math.floor((d / 1000) % 60);
+}, 1000);
+</script>
+</body>
+</html>
